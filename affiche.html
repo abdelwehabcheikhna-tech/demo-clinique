@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiche QR code pour l'accueil (Clinique Démo Santé)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A5 portrait; margin: 0; }
+  :root { --ink: #22306b; --ink-soft: #4a557f; --paper: #ffffff; --sand: #d9cbb0; --wa: #1c8a4d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+    color: var(--ink);
+    background: #e8e9ef;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .toolbar { text-align: center; padding: 1rem; font-size: .95rem; color: var(--ink-soft); }
+  .toolbar button {
+    font: inherit; font-weight: 700; color: #fff; background: var(--ink);
+    border: 0; border-radius: .6rem; padding: .6rem 1.2rem; cursor: pointer; margin-inline-start: .6rem;
+  }
+  .toolbar button:focus-visible { outline: 3px solid #e0a419; outline-offset: 2px; }
+
+  /* La feuille A5 : 148 x 210 mm */
+  .sheet {
+    width: 148mm; height: 210mm; margin: 0 auto 2rem;
+    background: var(--paper);
+    display: flex; flex-direction: column;
+    padding: 11mm 12mm 9mm;
+    box-shadow: 0 2px 18px #22306b22;
+  }
+  .brand { display: flex; align-items: center; gap: 3mm; font-weight: 700; font-size: 13pt; }
+  .q-fr { font-size: 24pt; line-height: 1.12; letter-spacing: -0.01em; margin: 7mm 0 1.5mm; font-weight: 700; }
+  .q-ar { font-size: 20pt; line-height: 1.4; margin: 0; font-weight: 700; text-align: right; }
+
+  .qr-zone { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .qr {
+    border: 2.5mm solid var(--ink); border-radius: 6mm;
+    padding: 3mm; background: #fff;
+  }
+  .qr img { display: block; width: 72mm; height: 72mm; }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; border-top: .4mm solid var(--sand); padding-top: 4mm; }
+  .steps ol { margin: 0; padding-inline-start: 5mm; font-size: 10pt; line-height: 1.45; }
+  .steps ol[dir="rtl"] { font-size: 10.5pt; }
+  .wa { color: var(--wa); font-weight: 700; }
+
+  .foot { margin-top: 4mm; display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; font-size: 8pt; color: var(--ink-soft); }
+  .url { font-weight: 500; word-break: break-all; }
+
+  @media print {
+    body { background: none; }
+    .toolbar { display: none; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">Affiche A5 à poser à l'accueil. Dans la fenêtre d'impression, choisis le format A5 (ou A4 en « Ajuster »).
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<main class="sheet">
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#22306b"/><path d="M12 7h6v5h5v6h-5v5h-6v-5H7v-6h5z" fill="#fff"/></svg>
+    Clinique Démo Santé
+  </div>
+
+  <h1 class="q-fr">Quel médecin consulte aujourd'hui&nbsp;?</h1>
+  <p class="q-ar" lang="ar" dir="rtl">من الطبيب الموجود اليوم؟</p>
+
+  <div class="qr-zone">
+    <div class="qr"><img src="qr-accueil.svg" alt="QR code vers le site de la clinique"></div>
+  </div>
+
+  <div class="steps">
+    <ol>
+      <li>Ouvrez l'appareil photo.</li>
+      <li>Visez le code.</li>
+      <li>Voyez les médecins du jour et prenez <span class="wa">rendez-vous sur WhatsApp</span>.</li>
+    </ol>
+    <ol lang="ar" dir="rtl">
+      <li>افتح كاميرا الهاتف.</li>
+      <li>وجّهها نحو الرمز.</li>
+      <li>اطّلع على أطباء اليوم واحجز <span class="wa">موعدك عبر واتساب</span>.</li>
+    </ol>
+  </div>
+
+  <div class="foot">
+    <span class="url">abdelwehabcheikhna-tech.github.io/demo-clinique</span>
+    <span>Exemple fictif</span>
+  </div>
+</main>
+
+</body>
+</html>
